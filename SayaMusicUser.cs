@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using System.Text;
 
 namespace Music
@@ -12,6 +13,7 @@ namespace Music
 
         public SayaMusicUser(string username)
         {
+            if(string.IsNullOrEmpty(username) || username.Length > 100) throw new ArgumentException("Username invalid.");
             this.username = username;
             this.uploadedTrack = new List<SayaMusicTrack>();
         }
@@ -28,6 +30,8 @@ namespace Music
 
         public void AddTrack(SayaMusicTrack track)
         {
+            if(track == null) throw new ArgumentNullException("Track cannot be null.");
+            if(track.GetPlayCount() > int.MaxValue) throw new ArgumentOutOfRangeException("Play count additon exceeds maximum limit.");
             track.IncreasePlayCount(new Random().Next(0, 1000));
             uploadedTrack.Add(track);
 
@@ -37,10 +41,12 @@ namespace Music
         {
             Console.WriteLine();
             Console.WriteLine($"User: {username}");
-            for (int i = 0; i < uploadedTrack.Count; i++)
+            for (int i = 0; i < 8; i++)
             {
                 Console.WriteLine($"Track {i+1} judul: {uploadedTrack[i].title}");
+                Contract.Ensures (i == 8, "User cannot have more than 100 tracks.");
             }
+
         }
     }
 }

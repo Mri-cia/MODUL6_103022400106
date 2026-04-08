@@ -5,9 +5,36 @@ class Program
 {
     static void Main(string[] args)
     {
-        SayaMusicTrack track1 = new SayaMusicTrack("1000x1000");
-        track1.IncreasePlayCount(100);
-        track1.PrintTrackDetails();
+        string testString = "";
+        for (int i = 0; i <= 100; i++)
+        {
+            testString = testString + "a";
+        }
+        try
+        {
+            SayaMusicTrack track2 = new SayaMusicTrack("1000x1000");
+            //SayaMusicTrack track2 = new SayaMusicTrack("");
+            //SayaMusicTrack track2 = new SayaMusicTrack(testString);
+
+            try
+            {
+                //track2.IncreasePlayCount(-1);
+                //track2.IncreasePlayCount(new Random().Next(25000000, 99999999));
+                track2.IncreasePlayCount(9);
+
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+
+            track2.PrintTrackDetails();
+
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
 
         SayaMusicUser user1 = new SayaMusicUser("Rawikara");
 
@@ -24,5 +51,41 @@ class Program
 
 
         user1.PrintAllTracks();
+
+        Console.WriteLine();
+
+        try
+        {
+            SayaMusicUser user2 = new SayaMusicUser("");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+        try
+        {
+            SayaMusicUser user3 = new SayaMusicUser(testString);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+
+        Console.WriteLine();
+
+        SayaMusicUser user4 = new SayaMusicUser("Rawr");
+
+        int testCount = int.MaxValue;
+        try
+        {
+            checked
+            {
+                testCount += int.Parse(Console.ReadLine() ?? "0");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
     }
 }
